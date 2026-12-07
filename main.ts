@@ -33,6 +33,14 @@ if (/\n|\r/.test(line)) {
 if (line.trim() !== line) {
   throw new Error('line must not start or end with white space');
 }
+// The task and the judge's criterion 4: exactly one sentence — no second
+// sentence, no setup that needs another line to pay off. The semicolon
+// joins two clauses inside the one sentence, so exactly one sentence
+// ender means exactly one sentence.
+const sentenceEnders = (line.match(/[.!?]/g) ?? []).length;
+if (sentenceEnders !== 1) {
+  throw new Error(`line has ${sentenceEnders} sentence enders (must be exactly one sentence)`);
+}
 
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
